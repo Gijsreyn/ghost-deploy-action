@@ -356,7 +356,10 @@ function Sync-GhostPage {
         [switch] $Recurse,
 
         # The folder with the files as they were before.
-        [string[]] $PreviousPath
+        [string[]] $PreviousPath,
+
+        # The tag for a file that links to a file to download.
+        [string] $FileTag
     )
 
     $before = if ($PreviousPath) { $PreviousPath[0] } else { '' }
@@ -367,6 +370,7 @@ function Sync-GhostPage {
             Files         = @(Get-StubFile -Path $Path[0])
             Recurse       = $Recurse.IsPresent
             HasPrevious   = [bool] $PreviousPath
+            FileTag       = $FileTag
             PreviousFiles = @(Get-StubFile -Path $before)
         }
         DryRun   = -not $PSCmdlet.ShouldProcess($Path[0], 'Bring the site in line with the files')
@@ -401,7 +405,10 @@ function Sync-GhostPost {
         [switch] $Recurse,
 
         # The folder with the files as they were before.
-        [string[]] $PreviousPath
+        [string[]] $PreviousPath,
+
+        # The tag for a file that links to a file to download.
+        [string] $FileTag
     )
 
     $before = if ($PreviousPath) { $PreviousPath[0] } else { '' }
@@ -412,6 +419,7 @@ function Sync-GhostPost {
             Files         = @(Get-StubFile -Path $Path[0])
             Recurse       = $Recurse.IsPresent
             HasPrevious   = [bool] $PreviousPath
+            FileTag       = $FileTag
             PreviousFiles = @(Get-StubFile -Path $before)
         }
         DryRun   = -not $PSCmdlet.ShouldProcess($Path[0], 'Bring the site in line with the files')

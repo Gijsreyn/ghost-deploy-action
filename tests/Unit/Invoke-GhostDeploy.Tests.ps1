@@ -81,7 +81,7 @@ BeforeAll {
             GHOST_STUB_PLAN     = $files.Plan
         }
         $names = 'API_URL', 'API_KEY', 'THEME', 'THEME_NAME', 'TAGS', 'PAGES', 'POSTS', 'DELETE', 'DELETE_LIMIT',
-        'BASE_REF', 'DRY_RUN', 'MODULE_VERSION', 'MODULE_PATH'
+        'BASE_REF', 'DRY_RUN', 'FILE_TAG', 'MODULE_VERSION', 'MODULE_PATH'
         foreach ($name in $names) {
             $value = ''
             if ($Change.ContainsKey($name)) {
@@ -224,6 +224,24 @@ Describe 'Invoke-GhostDeploy' -Tag 'Unit' {
             $result = & $script:Invoke
 
             $result.Leftover | Should -BeNullOrEmpty
+        }
+    }
+
+    Context 'the tag for a file to download, with the input file-tag' {
+        It 'gives the tag to the posts, and not to the tags' {
+            $result = & $script:Invoke -Change @{ FILE_TAG = '#resource' }
+
+            $result.ExitCode | Should -Be 0 -Because $result.Text
+            ($result.Calls | Where-Object { $_.Command -eq 'Sync-GhostPost' }).FileTag | Should -BeExactly '#resource'
+            $tags = $result.Calls | Where-Object { $_.Command -eq 'Sync-GhostTag' }
+            $tags.PSObject.Properties['FileTag'] | Should -BeNullOrEmpty
+        }
+
+        It 'gives no tag without the input' {
+            $result = & $script:Invoke
+
+            $result.ExitCode | Should -Be 0 -Because $result.Text
+            ($result.Calls | Where-Object { $_.Command -eq 'Sync-GhostPost' }).FileTag | Should -BeNullOrEmpty
         }
     }
 

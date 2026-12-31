@@ -36,6 +36,13 @@ Describe 'Get-DeployInput' -Tag 'Unit' {
         $result.BaseRef | Should -Be ''
         $result.ModuleVersion | Should -Be '0.6.0'
         $result.ModulePath | Should -Be ''
+        $result.FileTag | Should -Be ''
+    }
+
+    It 'reads the tag for a file with a file to download' {
+        $result = Get-DeployInput -Environment (& $script:NewInput @{ FILE_TAG = ' #resource ' })
+
+        $result.FileTag | Should -BeExactly '#resource'
     }
 
     It 'returns the key as a secure string with the same text' {

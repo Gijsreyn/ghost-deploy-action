@@ -104,13 +104,23 @@ try {
     $mode = if ($dryRun) { 'This is a dry run. Nothing is changed.' } else { 'This run changes the site.' }
     Write-Information -MessageData "Connected to $($connection.Url) ($site, Ghost $($connection.Version)). $mode"
 
-    # The kinds of content, in the order they are sent in.
+    # The kinds of content, in the order they are sent in. A page and a post can link to a file to download.
     $kinds = @(
         @{ Kind = 'Tag'; Name = 'tags'; Path = $deploy.Tags; Command = 'Sync-GhostTag'; Recurse = $false }
         @{ Kind = 'Page'; Name = 'pages'; Path = $deploy.Pages; Command = 'Sync-GhostPage'; Recurse = $true }
         @{ Kind = 'Post'; Name = 'posts'; Path = $deploy.Posts; Command = 'Sync-GhostPost'; Recurse = $true }
     ) | Where-Object { $_.Path }
     $kinds = @($kinds)
+
+    # The tag for a page or a post with a file to download is the work of the module, from version 0.9.0.
+    if ($deploy.FileTag) {
+        foreach ($kind in $kinds | Where-Object { $_.Kind -in 'Page', 'Post' }) {
+            if (-not (Get-Command -Name $kind.Command).Parameters.ContainsKey('FileTag')) {
+                $needs = 'The input file-tag needs version 0.9.0 or later of the module Ghost.'
+                throw "$needs Version $($module.Version) was loaded. Give module-version a later version."
+            }
+        }
+    }
 
     # The files as they were before, for the kinds that had files then.
     $previous = @{}
@@ -198,6 +208,9 @@ try {
             }
             if ($kind.Recurse) {
                 $arguments['Recurse'] = $true
+            }
+            if ($deploy.FileTag -and $kind.Kind -in 'Page', 'Post') {
+                $arguments['FileTag'] = $deploy.FileTag
             }
             $convert = @{
                 Kind = $kind.Kind
