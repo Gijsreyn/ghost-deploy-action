@@ -17,6 +17,7 @@ The inputs, the outputs and the behaviour of the action `Gijsreyn/ghost-deploy-a
 | `delete-limit` | No | `10` | The number of removed Markdown files that one run may act on. |
 | `base-ref` | No | | The commit to compare the files with, to find the removed ones. |
 | `dry-run` | No | `false` | `true` changes nothing and reports what a real run would do. |
+| `file-tag` | No | | A tag for every page and post that links to a file to download, such as `#resource`. Needs version 0.9.0 or later of the module. |
 | `module-version` | No | `0.6.0` | The version of the PowerShell module Ghost to use. |
 | `module-path` | No | | The folder of a copy of the module Ghost to use instead of a version from the PowerShell Gallery. |
 

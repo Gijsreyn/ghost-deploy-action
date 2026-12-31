@@ -120,6 +120,7 @@ function Get-DeployInput {
         DeleteLimit   = $limit
         BaseRef       = & $read 'BASE_REF'
         DryRun        = & $readSwitch 'DRY_RUN' 'dry-run'
+        FileTag       = & $read 'FILE_TAG'
         ModuleVersion = $version
         ModulePath    = $modulePath
     }

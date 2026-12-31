@@ -57,6 +57,12 @@ inputs:
     description: Set to true to change nothing and report what a real run would create, update and remove.
     required: false
     default: 'false'
+  file-tag:
+    description: >-
+      A tag for every page and post that links to a file to download, such as "#resource". It is put after
+      the tags of the file. It takes version 0.9.0 or later of the module. Leave it out to add no tag.
+    required: false
+    default: ''
   module-version:
     description: The version of the PowerShell module Ghost to use. The default is the version this action was tested with.
     required: false
@@ -101,6 +107,7 @@ runs:
         GHOST_DEPLOY_DELETE_LIMIT: ${{ inputs.delete-limit }}
         GHOST_DEPLOY_BASE_REF: ${{ inputs.base-ref }}
         GHOST_DEPLOY_DRY_RUN: ${{ inputs.dry-run }}
+        GHOST_DEPLOY_FILE_TAG: ${{ inputs.file-tag }}
         GHOST_DEPLOY_MODULE_VERSION: ${{ inputs.module-version }}
         GHOST_DEPLOY_MODULE_PATH: ${{ inputs.module-path }}
       run: |

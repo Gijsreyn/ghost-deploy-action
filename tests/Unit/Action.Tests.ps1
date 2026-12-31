@@ -46,7 +46,7 @@ Describe 'action.yml' -Tag 'Unit' {
         Outputs = $script:Outputs.Name
     } {
         $expected = 'api-url', 'api-key', 'theme', 'theme-name', 'tags', 'pages', 'posts', 'delete', 'delete-limit',
-        'base-ref', 'dry-run', 'module-version', 'module-path'
+        'base-ref', 'dry-run', 'file-tag', 'module-version', 'module-path'
 
         $Inputs | Should -Be $expected
         $Outputs | Should -Be 'created', 'updated', 'removed', 'unchanged', 'changed'
